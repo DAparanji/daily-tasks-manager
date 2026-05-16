@@ -26,59 +26,542 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Daily Tasks Manager</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Register - TaskFlow | Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveBackground {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Floating Shapes */
+        .shape {
+            position: absolute;
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .shape-1 {
+            top: 10%;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ff6b6b, transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            bottom: 10%;
+            right: 5%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #4ecdc4, transparent);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .shape-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #667eea, transparent);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-30px) translateX(20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.2;
+            }
+        }
+
+        /* Main Container */
+        .register-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header Section */
+        .register-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-header::before {
+            content: '📋';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            right: -30px;
+            bottom: -30px;
+            transform: rotate(-15deg);
+        }
+
+        .logo-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .register-header h1 {
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .register-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+        }
+
+        /* Body Section */
+        .register-body {
+            padding: 40px 35px;
+        }
+
+        /* Role Toggle Buttons */
+        .role-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            background: #f5f5f5;
+            padding: 5px;
+            border-radius: 60px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            background: transparent;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #666;
+        }
+
+        .role-btn i {
+            font-size: 18px;
+        }
+
+        .role-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+
+        .role-btn:hover:not(.active) {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Input Groups */
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .input-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-icon input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-icon input::placeholder {
+            color: #bbb;
+        }
+
+        /* Register Button */
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 30px 0 20px;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .login-link a:hover {
+            gap: 10px;
+            color: #764ba2;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-success i {
+            color: #28a745;
+            font-size: 20px;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #fee, #ffe);
+            color: #ef476f;
+            border-left: 4px solid #ef476f;
+        }
+
+        .alert-error i {
+            color: #ef476f;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        .register-footer {
+            background: #f8f9fa;
+            padding: 20px 35px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .register-footer p {
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .glass-card {
+                border-radius: 30px;
+            }
+            
+            .register-body {
+                padding: 30px 25px;
+            }
+            
+            .register-header {
+                padding: 30px 25px;
+            }
+            
+            .role-btn {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .role-btn i {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="auth-container">
-        <div class="auth-box">
-            <h2>✨ Join Us</h2>
-            <h3>Create New Account</h3>
-            
-            <?php if($error): ?>
-                <div class="alert alert-error"><?php echo $error; ?></div>
-            <?php endif; ?>
-            
-            <?php if($success): ?>
-                <div class="alert alert-success"><?php echo $success; ?> <a href="login.php" style="color:#155724; font-weight:600;">Login here</a></div>
-            <?php endif; ?>
-            
-            <form method="POST" action="" id="registerForm">
-                <div class="role-buttons">
-                    <button type="button" class="role-btn <?php echo $selected_role == 'student' ? 'active' : ''; ?>" onclick="setRole('student')">
-                        🎓 Register as Student
+    <!-- Animated Background Shapes -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+
+    <div class="register-container">
+        <div class="glass-card">
+            <!-- Header -->
+            <div class="register-header">
+                <div class="logo-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>Join TaskFlow</h1>
+                <p>Create your account to get started</p>
+            </div>
+
+            <!-- Body -->
+            <div class="register-body">
+                <?php if($error): ?>
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span><?php echo $error; ?></span>
+                    </div>
+                <?php endif; ?>
+
+                <?php if($success): ?>
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span><?php echo $success; ?> <a href="login.php" style="color:#155724; font-weight:600; text-decoration:underline;">Login here</a></span>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST" action="">
+                    <!-- Role Toggle -->
+                    <div class="role-toggle">
+                        <button type="button" class="role-btn <?php echo $selected_role == 'student' ? 'active' : ''; ?>" onclick="setRole('student')">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Student</span>
+                        </button>
+                        <button type="button" class="role-btn <?php echo $selected_role == 'admin' ? 'active' : ''; ?>" onclick="setRole('admin')">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Admin</span>
+                        </button>
+                    </div>
+
+                    <input type="hidden" name="role" id="role" value="<?php echo $selected_role; ?>">
+
+                    <!-- Username Field -->
+                    <div class="input-group">
+                        <label>Username</label>
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" name="username" placeholder="Choose a username" required>
+                        </div>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" placeholder="Create a password" required>
+                        </div>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" class="register-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Create Account</span>
                     </button>
-                    <button type="button" class="role-btn <?php echo $selected_role == 'admin' ? 'active' : ''; ?>" onclick="setRole('admin')">
-                        👑 Register as Admin
-                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>Already have an account?</span>
                 </div>
-                
-                <input type="hidden" name="role" id="role" value="<?php echo $selected_role; ?>">
-                
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" name="username" required placeholder="Choose a username">
+
+                <!-- Login Link -->
+                <div class="login-link">
+                    <a href="login.php">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login to your account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-                
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" required placeholder="Enter your email">
-                </div>
-                
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" required placeholder="Create a password">
-                </div>
-                
-                <button type="submit" class="btn">Register →</button>
-            </form>
-            
-            <p style="text-align:center; margin-top:25px;">
-                Already have an account? <a href="login.php" style="color:#667eea; text-decoration:none; font-weight:600;">Login here</a>
-            </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="register-footer">
+                <p>© 2024 TaskFlow - Smart Task Management System</p>
+            </div>
         </div>
     </div>
-    
+
     <script>
         function setRole(role) {
             document.getElementById('role').value = role;
